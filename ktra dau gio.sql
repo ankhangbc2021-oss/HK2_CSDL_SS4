@@ -11,8 +11,8 @@ CREATE TABLE Products (
     product_name VARCHAR(100) NOT NULL,
     price DECIMAL(18, 2) NOT NULL,
     stock INT NOT NULL,
-    category_id int not null,
-    foreign key (category_id) references Categories(category_id)
+    category_id INT NOT NULL,
+    FOREIGN KEY (category_id) REFERENCES Categories(category_id)
 );
 
 -- 1. Thêm dữ liệu:
@@ -20,7 +20,7 @@ INSERT INTO Categories (category_name) VALUE
 ('Điện tử'),
 ('Thời trang');
 
-insert into Products (product_name, price, stock, category_id) value 
+INSERT INTO Products (product_name, price, stock, category_id) VALUE 
 ('iPhone 15', 25000000, 10, 1),
 ('Samsung S23', 20000000, 5, 1),
 ('Áo sơ mi nam', 500000, 50, 2),
@@ -54,10 +54,10 @@ SELECT * FROM Products;
 SELECT * FROM Products WHERE stock > 15;
 
 -- Lấy ra danh sách các sản phẩm có giá nằm trong khoảng từ 1,000,000 đến 25,000,000.
-SELECT * FROM Products where(price > 1000000 AND price < 25000000);
+SELECT * FROM Products WHERE(price > 1000000 AND price < 25000000);
 
 -- Lấy ra những sản phẩm mà tên không phải là "iPhone 15" và vẫn còn hàng trong kho (stock > 0).
-SELECT * FROM Products where(product_name != 'iPhone 15' AND stock > 0);
+SELECT * FROM Products WHERE(product_name != 'iPhone 15' AND stock > 0);
 
 -- Lấy ra các sản phẩm không thuộc danh mục 1 và có giá lớn hơn 500,000.
- SELECT * FROM Products where(category_id != 1 AND price > 500000);
+ SELECT * FROM Products WHERE(category_id != 1 AND price > 500000);
